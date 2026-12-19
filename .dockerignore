@@ -1,0 +1,5 @@
+target
+.git
+.idea
+src/main/resources/.env
+*.iml

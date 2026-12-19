@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/revo_test}
+    username: ${TEST_DB_USERNAME:postgres}
+    password: ${TEST_DB_PASSWORD}
+
+revo:
+  security:
+    jwt:
+      secret: MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=
+  cloudinary:
+    cloud-name: test
+    api-key: test
+    api-secret: test
+  mail:
+    enabled: false
+  auth:
+    login-max-failures-per-ip: 1000

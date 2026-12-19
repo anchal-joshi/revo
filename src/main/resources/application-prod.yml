@@ -1,0 +1,37 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native   # trusted proxies only: private address ranges by default
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  jpa:
+    show-sql: false
+
+revo:
+  auth:
+    refresh-cookie-secure: true      # never over plain HTTP in production
+  mail:
+    enabled: true                    # never log verification links
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    root: INFO
+    com.revo: INFO
