@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verify your email | Revo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #f3f4f6; }
+        .card { background: #fff; padding: 32px; border-radius: 12px; max-width: 420px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+        h1 { margin-top: 0; }
+        .ok { color: #15803d; } .bad { color: #b91c1c; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Revo</h1>
+    <p id="status">Verifying your email...</p>
+</div>
+<script>
+    const status = document.getElementById('status');
+    const token = new URLSearchParams(location.search).get('token');
+    history.replaceState(null, '', location.pathname); // keep the token out of the address bar
+
+    if (!token) {
+        status.textContent = 'This link is missing its token.';
+        status.className = 'bad';
+    } else {
+        fetch('/api/v1/auth/verify-email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token })
+        })
+            .then(r => r.json())
+            .then(body => {
+                status.textContent = body.message || 'Something went wrong.';
+                status.className = body.success ? 'ok' : 'bad';
+            })
+            .catch(() => {
+                status.textContent = 'Could not reach the server. Please try again.';
+                status.className = 'bad';
+            });
+    }
+</script>
+</body>
+</html>

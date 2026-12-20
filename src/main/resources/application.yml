@@ -42,7 +42,7 @@ spring:
       max-request-size: 25MB
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 management:
   endpoints:
@@ -78,6 +78,8 @@ revo:
     enabled: ${MAIL_ENABLED:true}
     from: ${MAIL_FROM:no-reply@revo.local}
     verification-url: ${MAIL_VERIFICATION_URL:http://localhost:5173/verify-email}
+    provider: ${MAIL_PROVIDER:smtp}
+    brevo-api-key: ${BREVO_API_KEY:}
 
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}

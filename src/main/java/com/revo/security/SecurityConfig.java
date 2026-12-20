@@ -80,6 +80,8 @@ public class SecurityConfig {
 
                         .requestMatchers("/ws", "/ws/**").permitAll()
 
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/verify-email.html").permitAll()
+
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**").permitAll()
 
                         .requestMatchers(API + "/admin/**").hasRole("ADMIN")

@@ -1,6 +1,5 @@
 server:
-  port: ${PORT:8080}
-  forward-headers-strategy: native   # trusted proxies only: private address ranges by default
+  forward-headers-strategy: native
   shutdown: graceful
   error:
     include-stacktrace: never
@@ -12,18 +11,23 @@ spring:
     timeout-per-shutdown-phase: 20s
   jpa:
     show-sql: false
+  datasource:
+    hikari:
+      maximum-pool-size: 5
+      max-lifetime: 240000      # recycle connections before Neon suspends them
+      connection-timeout: 60000 # allow time for a sleeping database to wake up
 
 revo:
   auth:
-    refresh-cookie-secure: true      # never over plain HTTP in production
+    refresh-cookie-secure: true
   mail:
-    enabled: true                    # never log verification links
+    enabled: true
 
 springdoc:
   api-docs:
-    enabled: false
+    enabled: ${SWAGGER_ENABLED:false}
   swagger-ui:
-    enabled: false
+    enabled: ${SWAGGER_ENABLED:false}
 
 management:
   endpoints:
