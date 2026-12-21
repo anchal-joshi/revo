@@ -205,7 +205,7 @@ Requires a separate `revo_test` database (see below). A safety guard refuses to 
 | | |
 |---|---|
 | ![Swagger try it](docs/images/swagger-try-it.png) | ![Admin viewing deleted users](docs/images/postman-admin-view-deleted-users.png) |
-| Swagger UI: authenticated request | Postman collection for the full flow |
+| Swagger UI: authenticated request | Admin viewing deleted user |
 | ![Mark as sold](docs/images/postman-mark-sold.png) | ![Error format](docs/images/postman-error-format.png) |
 | Completing a sale | Consistent error responses |
 | ![Concurrency tests](docs/images/junit-concurrency.png) | ![Verification email](docs/images/email-verification.png) |
