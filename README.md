@@ -277,4 +277,4 @@ I built Revo as a portfolio project to learn how to design a secure, transaction
 I used an AI assistant (Claude) as a pair-programming and review tool. I made the design decisions described above and can explain any part of the code.
 
 
-**Author:** [Anchal Joshi] · [LinkedIn](https://linkedin.com/in/YOUR-PROFILE) · [Email](mailto:you@example.com)
+**Author:** [Anchal Joshi] · [LinkedIn](www.linkedin.com/in/anchal-joshi-617516398) 
