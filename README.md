@@ -134,7 +134,6 @@ Rules enforced **by the database itself**:
 - One pending report per user per listing
 - No blank chat messages
 
-![Database schema](docs/images/database-schema.png)
 
 ## Engineering decisions
 
